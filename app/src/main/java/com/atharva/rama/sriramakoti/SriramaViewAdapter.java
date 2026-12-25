@@ -1,69 +1,70 @@
 package com.atharva.rama.sriramakoti;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.GridView;
 import android.widget.ImageView;
 
-import static com.atharva.rama.sriramakoti.Constants.*;
+import java.io.File;
 
-/**
- * Created by Rama on 27-04-2016.
- */
+import static com.atharva.rama.sriramakoti.Constants.IMAGE_PADDING;
+
 public class SriramaViewAdapter extends BaseAdapter {
 
-	private Context mCotext;
-	private String mFileStrings[];
-	private SriramaUtility mSriramaUtility;
-	private String mDataDirectory;
+    private final Context context;
+    private final SriramaUtility sriramaUtility;
+    private final String dataDirectory;
+    private String[] fileNames = new String[0];
 
-	public SriramaViewAdapter (Context pContext) {
-		mCotext = pContext;
-		mSriramaUtility = SriramaUtility.getInstance (pContext);
-		mFileStrings = mSriramaUtility.getFilesList ();
-		mDataDirectory = mSriramaUtility.getDataDirectory ();
-	}
+    public SriramaViewAdapter(Context context) {
+        this.context = context;
+        sriramaUtility = SriramaUtility.getInstance(context);
+        dataDirectory = sriramaUtility.getDataDirectory();
+        setFileStrings(sriramaUtility.getFilesList());
+    }
 
-	@Override
-	public int getCount () {
-		return mFileStrings.length;
-	}
+    @Override
+    public int getCount() {
+        return fileNames.length;
+    }
 
-	@Override
-	public Object getItem (int arg0) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    @Override
+    public Object getItem(int position) {
+        return position < fileNames.length ? fileNames[position] : null;
+    }
 
-	@Override
-	public long getItemId (int arg0) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+    @Override
+    public long getItemId(int position) {
+        return position;
+    }
 
-	@Override
-	public View getView (int pImageID, View pImage, ViewGroup pImageGroup) {
-		ImageView lImgeView;
-		if (pImage == null) {
-			lImgeView = new ImageView (mCotext);
-			lImgeView.setLayoutParams (new GridView.LayoutParams (200, 100));
-			lImgeView.setScaleType (ImageView.ScaleType.CENTER_INSIDE);
-			lImgeView.setPadding (IMAGE_PADDING, IMAGE_PADDING, IMAGE_PADDING, IMAGE_PADDING);
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        ImageView imageView;
+        if (convertView instanceof ImageView) {
+            imageView = (ImageView) convertView;
+            NamaThumbnailLoader.cancelPending(imageView);
+        } else {
+            imageView = new ImageView(context);
+            int width = context.getResources().getDimensionPixelSize(R.dimen.image_w);
+            int height = context.getResources().getDimensionPixelSize(R.dimen.image_h);
+            imageView.setLayoutParams(new GridView.LayoutParams(width, height));
+            imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            imageView.setPadding(IMAGE_PADDING, IMAGE_PADDING, IMAGE_PADDING, IMAGE_PADDING);
+        }
+        if (position < fileNames.length) {
+            File file = new File(dataDirectory, fileNames[position]);
+            NamaThumbnailLoader.load(imageView, file);
+        } else {
+            NamaThumbnailLoader.clearView(imageView);
+        }
+        return imageView;
+    }
 
-		} else {
-			lImgeView = (ImageView) pImage;
-		}
-		Bitmap bitmap = BitmapFactory.decodeFile ( mDataDirectory+ mFileStrings[pImageID]);
-		lImgeView.setImageBitmap (bitmap);
-
-		return lImgeView;
-	}
-
-	public void setFileStrings (String[] pFileStrings) {
-		mFileStrings = pFileStrings;
-	}
+    public void setFileStrings(String[] names) {
+        fileNames = names == null ? new String[0] : names;
+        notifyDataSetChanged();
+    }
 }

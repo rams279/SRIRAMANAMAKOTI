@@ -2,8 +2,6 @@ package com.atharva.rama.sriramakoti;
 
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -13,72 +11,65 @@ import android.widget.AdapterView;
 import android.widget.GridView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+
 public class ViewNamaActivity extends AppCompatActivity {
 
-	GridView mGView;
-	SriramaViewAdapter mSriramaViewAdapter;
-	SriramaUtility mSriramaUtility;
+    private GridView gridView;
+    private SriramaViewAdapter adapter;
+    private SriramaUtility sriramaUtility;
 
-	@Override
-	protected void onCreate (Bundle savedInstanceState) {
-		super.onCreate (savedInstanceState);
-		setContentView (R.layout.activity_view_nama);
-		setRequestedOrientation (ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-		mSriramaUtility = SriramaUtility.getInstance (getApplicationContext ());
-		Log.i (Constants.LOG_TAG, "ViewNamaActivity >> onCreate");
-		ActionBar lActionBar = getSupportActionBar ();
-		lActionBar.setDisplayShowHomeEnabled (true);
-		mSriramaViewAdapter = new SriramaViewAdapter (getApplicationContext ());
-		prepareGridView ();
-	}
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_view_nama);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        sriramaUtility = SriramaUtility.getInstance(getApplicationContext());
+        Log.i(Constants.LOG_TAG, "ViewNamaActivity >> onCreate");
 
-	private void prepareGridView () {
-		mGView = (GridView) findViewById (R.id.viewNamaGridView);
-		mGView.setAdapter (mSriramaViewAdapter);
-		mGView.setOnItemClickListener (new AdapterView.OnItemClickListener () {
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayShowHomeEnabled(true);
+        }
+        adapter = new SriramaViewAdapter(getApplicationContext());
+        prepareGridView();
+    }
 
-			@Override
-			public void onItemClick (AdapterView<?> arg0, View arg1, int arg2,
-									 long arg3) {
-				Toast.makeText (getBaseContext (), R.string.SriRama + arg2, Toast.LENGTH_LONG).show ();
-			}
+    private void prepareGridView() {
+        gridView = findViewById(R.id.viewNamaGridView);
+        gridView.setAdapter(adapter);
+        gridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                String message = getString(R.string.SriRama) + " " + position;
+                Toast.makeText(getBaseContext(), message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
 
-		});
-	}
+    @Override
+    protected void onResume() {
+        super.onResume();
+        sriramaUtility.ensureStorageReady();
+        adapter.setFileStrings(sriramaUtility.getFilesList());
+        Log.i(Constants.LOG_TAG, "ViewNamaActivity >> onResume preparing view");
+    }
 
-	@Override
-	protected void onResume () {
-		super.onResume ();
-		mSriramaViewAdapter.setFileStrings(mSriramaUtility.getFilesList ());
-		Log.i (Constants.LOG_TAG, "ViewNamaActivity >> onResume preparing view");
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.activity_nama_view_action_menu, menu);
+        return super.onCreateOptionsMenu(menu);
+    }
 
-	}
-
-	@Override
-	protected void onDestroy () {
-		super.onDestroy ();
-		Log.i (Constants.LOG_TAG, "ViewNamaActivity >> onDestory");
-	}
-
-	@Override
-	public boolean onCreateOptionsMenu (Menu pMenu) {
-		Log.i (Constants.LOG_TAG, "ViewNamaActivity >> onCreateOptionMenu");
-		MenuInflater lMenuInflater = getMenuInflater ();
-		lMenuInflater.inflate (R.menu.activity_nama_view_action_menu, pMenu);
-		return super.onCreateOptionsMenu (pMenu);
-
-	}
-
-
-	@Override
-	public boolean onOptionsItemSelected (MenuItem item) {
-		Log.i (Constants.LOG_TAG, "ViewNamaActivity >> onOptionsItemSelected and id " + item.getItemId ());
-
-		switch (item.getItemId ()) {
-			default:
-				return super.onOptionsItemSelected (item);
-		}
-
-	}
-
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.view_srirama_action_menu_print) {
+            NamaPrintHelper.offerPrint(this);
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
 }

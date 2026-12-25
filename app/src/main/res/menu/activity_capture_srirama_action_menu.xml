@@ -24,5 +24,17 @@
         android:orderInCategory="100"
         android:title="@string/ViewButtonText"
         android:icon="@drawable/ic_view_module_white_18dp"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/capture_srirama_action_menu_print"
+        android:orderInCategory="110"
+        android:title="@string/printTitle"
+        android:icon="@drawable/ic_print_white_18dp"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/capture_srirama_action_menu_settings"
+        android:orderInCategory="120"
+        android:title="@string/settings"
+        android:icon="@drawable/ic_settings_applications_white_18dp"
+        app:showAsAction="ifRoom" />
 </menu>

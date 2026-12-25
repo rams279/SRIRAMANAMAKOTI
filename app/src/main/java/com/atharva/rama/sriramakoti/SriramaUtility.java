@@ -7,148 +7,94 @@ import android.os.Environment;
 import android.util.Log;
 
 import java.io.File;
-import java.util.ArrayList;
 
 /**
- * Created by Rama on 26-04-2016.
+ * Optional PNG file storage when the user enables saving images.
  */
-public class SriramaUtility {
+public final class SriramaUtility {
 
-	private static final int mSRIRAMAKOTIValue = 10000000;
-	private int mCounter;
+    private static SriramaUtility instance;
 
+    private final Context appContext;
+    private final String appName;
+    private String dataDirectory;
+    private String[] filesList = new String[0];
 
-	private String mDataDirectory;
-	private Context mContext;
-	private static SriramaUtility mSriramaUtility;
-	private final String mAppName;
-	private String[] mFilesList;
-	//	private static final int mViewScreenBitmapWidth = 73;
-//	private static final int mViewScreenBitmapHight = 45;
-	private ArrayList<ListItem> mNamaList;
+    private SriramaUtility(Context context) {
+        appContext = context.getApplicationContext();
+        appName = appContext.getResources().getString(R.string.app_name);
+        initStorageDirectory();
+        refreshFileList();
+    }
 
+    public static synchronized SriramaUtility getInstance(Context context) {
+        if (instance == null) {
+            instance = new SriramaUtility(context);
+        }
+        return instance;
+    }
 
-	private SriramaUtility (Context pContext) {
-		mContext = pContext;
-		mAppName = mContext.getResources ().getString (R.string.app_name);
-		mDataDirectory = Environment.getExternalStorageDirectory () + "/" + mAppName + "/";
-		Log.i (Constants.LOG_TAG, "SriramaUtility >> mDataDirectory -  " + mDataDirectory);
+    public synchronized void ensureStorageReady() {
+        initStorageDirectory();
+        refreshFileList();
+    }
 
-		makeApplicationDir (mDataDirectory);
-		refreshFileList ();
-		Log.i (Constants.LOG_TAG, "SriramaUtility >> mDataDirectory -  " + mDataDirectory);
+    private void initStorageDirectory() {
+        File picturesRoot = appContext.getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        if (picturesRoot == null) {
+            picturesRoot = appContext.getFilesDir();
+        }
+        File appDir = new File(picturesRoot, appName);
+        if (!appDir.exists() && !appDir.mkdirs()) {
+            Log.w(Constants.LOG_TAG, "Could not create storage directory: " + appDir);
+        }
+        dataDirectory = appDir.getAbsolutePath() + File.separator;
+    }
 
-		setCounter ();
-	}
+    private void refreshFileList() {
+        File dir = new File(dataDirectory);
+        String[] listed = dir.list();
+        if (listed == null) {
+            filesList = new String[0];
+            return;
+        }
+        filesList = PngFileNameFilter.fromDirectoryListing(listed);
+    }
 
-	public static SriramaUtility getInstance (Context pContext) {
-		if (mSriramaUtility == null) {
-			mSriramaUtility = new SriramaUtility (pContext);
+    public int getPngFileCount() {
+        refreshFileList();
+        return filesList.length;
+    }
 
-		}
-		return mSriramaUtility;
-	}
+    public Bitmap getImageBitMap(String fileName) {
+        return BitmapFactory.decodeFile(dataDirectory + fileName);
+    }
 
+    public synchronized File getNewFile() {
+        refreshFileList();
+        int seq = filesList.length;
+        String fileName = appName + "_" + System.currentTimeMillis() + "_" + seq + ".png";
+        File file = new File(dataDirectory, fileName);
+        Log.i(Constants.LOG_TAG, "New file: " + file.getAbsolutePath());
+        return file;
+    }
 
-	private boolean makeApplicationDir (String pDataDirectory) {
-		File tempdir = new File (pDataDirectory);
-//		ContextWrapper cw = new ContextWrapper (mContext.getApplicationContext ());
-//		tempdir = cw.getDir (pDataDirectory, Context.);
-		if (!tempdir.exists ()) {
-			boolean lstatus = tempdir.mkdirs ();
-			Log.i (Constants.LOG_TAG, "SriramaUtility >> Directory Creation Status : " + lstatus);
-		}
-		return (tempdir.isDirectory ());
-	}
+    public synchronized void onSaveFailed(File partial) {
+        if (partial != null && partial.exists() && !partial.delete()) {
+            Log.w(Constants.LOG_TAG, "Could not delete failed save: " + partial);
+        }
+    }
 
+    public String[] getFilesList() {
+        refreshFileList();
+        return filesList;
+    }
 
-	public Bitmap getImageBitMap (String pFileName) {
-		Bitmap bitmap = BitmapFactory.decodeFile (mDataDirectory + pFileName);
-		//bitmap = Bitmap.createScaledBitmap (bitmap, mViewScreenBitmapWidth, mViewScreenBitmapHight, true);
-		return bitmap;
-	}
+    public String getDataDirectory() {
+        return dataDirectory;
+    }
 
-	private void refreshFileList () {
-		File lDataDirectory = new File (mDataDirectory);
-		mFilesList = lDataDirectory.list ();
-	}
-
-	public String getCount () {
-		if (mCounter == 0) {
-			setCounter ();
-		}
-		String lCount = String.valueOf (mCounter);
-		StringBuilder lCountB = new StringBuilder (lCount);
-		lCountB.append (" / ");
-		lCountB.append (mSRIRAMAKOTIValue);
-		return lCountB.toString ();
-	}
-
-
-	private void setCounter (int pCounter) {
-		mCounter = pCounter;
-	}
-
-	private void setCounter () {
-		Log.i (Constants.LOG_TAG, "SriramaUtility >> getCount - count from cahce " + mCounter);
-		if (mCounter == 0) {
-			int lCount = (mFilesList != null && mFilesList.length != 0) ? mFilesList.length : 0;
-			Log.i (Constants.LOG_TAG, "SriramaUtility >> getCount - count from drive " + lCount);
-			setCounter (lCount);
-		}
-	}
-
-	public File getNewFile () {
-		File lFileName = null;
-		try {
-			StringBuilder lFileNameSB = new StringBuilder (mDataDirectory);
-			lFileNameSB.append (mAppName);
-			lFileNameSB.append ("_");
-			lFileNameSB.append (getCurrentTime ());
-			lFileNameSB.append ("_");
-			lFileNameSB.append (mSriramaUtility.mCounter);
-			lFileNameSB.append (".png");
-			lFileName = new File (lFileNameSB.toString ());
-			Log.i (Constants.LOG_TAG, "SriramaUtility >> getNewFile>>lFileName : " + lFileName.getAbsolutePath ());
-			mSriramaUtility.mCounter++;
-		} catch (Exception e) {
-			Log.e (Constants.LOG_TAG, e.getMessage ());
-
-		}
-		return lFileName;
-	}
-
-	private String getCurrentTime () {
-		return (String.valueOf (System.currentTimeMillis ()));
-	}
-
-	public String[] getFilesList () {
-		refreshFileList ();
-		return mFilesList;
-	}
-
-	public String getDataDirectory () {
-		return mDataDirectory;
-	}
-
-	private void loadImages () {
-
-		mNamaList = new ArrayList<ListItem> ();
-		mSriramaUtility = SriramaUtility.getInstance (mContext);
-		String[] lStrings = mSriramaUtility.getFilesList ();
-		Log.i (Constants.LOG_TAG, "ViewNamaRecyclerScrollingActivity >> lStrings #" + lStrings.length);
-		mDataDirectory = mSriramaUtility.getDataDirectory ();
-
-		Log.i (Constants.LOG_TAG, "ViewNamaRecyclerScrollingActivity >> initializing utility");
-		ListItem lListItem;
-
-		for (int i = 0; i < lStrings.length; i++) {
-
-			Log.i (Constants.LOG_TAG, "ViewNamaRecyclerScrollingActivity >> loadImages >> Image # " + mDataDirectory + lStrings[i]);
-			Bitmap bitmap = BitmapFactory.decodeFile (mDataDirectory + lStrings[i]);
-			lListItem = new ListItem (bitmap);
-			mNamaList.add (lListItem);
-		}
-	}
-
+    public File resolveFile(String fileName) {
+        return new File(dataDirectory, fileName);
+    }
 }

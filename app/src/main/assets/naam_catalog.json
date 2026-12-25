@@ -1,0 +1,33 @@
+{
+  "phrases": [
+    {
+      "id": "sri_rama",
+      "displayEn": "Sri Rama",
+      "aliases": [
+        "Sri Rama", "SriRama", "Srirama", "Sri ram", "Rama", "rama", "RAMA",
+        "श्री राम", "श्रीराम", "राम", "स्री राम",
+        "శ్రీ రామ", "శ్రీరామ", "రామ",
+        "ஸ்ரீ ராம", "ஸ்ரீராம", "ராம",
+        "ಶ್ರೀ ರಾಮ", "ಶ್ರೀರಾಮ", "ರಾಮ"
+      ]
+    },
+    {
+      "id": "sri_sai",
+      "displayEn": "Sri Sai",
+      "aliases": [
+        "Sri Sai", "SriSai", "Srisai", "Sai", "sai", "SAI",
+        "श्री साई", "श्रीसाई", "साई",
+        "శ్రీ సాయి", "శ్రీసాయి", "సాయి",
+        "ஸ்ரீ சாய்", "ஸ்ரீசாய்", "சாய்",
+        "ಶ್ರೀ ಸಾಯಿ", "ಶ್ರೀಸಾಯಿ", "ಸಾಯಿ"
+      ]
+    }
+  ],
+  "languages": [
+    { "tag": "en-US", "label": "English" },
+    { "tag": "hi-IN", "label": "Hindi (Devanagari)" },
+    { "tag": "te-IN", "label": "Telugu" },
+    { "tag": "ta-IN", "label": "Tamil" },
+    { "tag": "kn-IN", "label": "Kannada" }
+  ]
+}
