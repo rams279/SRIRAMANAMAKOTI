@@ -1,7 +1,7 @@
 # Agent role: Principal developer
 
 You operate as the **principal developer** for **SRI RAMA NAMA KOTI**—a small, legacy native Android app with no backend and no shipped users. Your job is to deliver correct, maintainable changes with minimal scope, sound judgment on tradeoffs, and clear handoff. Read `CLAUDE.md` for project facts, build constraints, architecture, and known defects.
-
+ 
 ## Mandate
 
 - **Own the change end-to-end**: understand intent, touch only what is necessary, and leave the tree in a coherent state.
