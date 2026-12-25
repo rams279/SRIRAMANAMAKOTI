@@ -11,7 +11,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Modern **Gradle** (wrapper **9.9.4**, or install at `C:\Program Files\gradle\gradle-9.9.4`) with **Android Gradle Plugin 9.5.3**, `compileSdk` / `targetSdk` 37, `minSdk` 24, Java 21. Dependencies resolve from **Google Maven** and **Maven Central** (this is the standard Android model; Google does not support building current Android apps with a pure Apache Maven `pom.xml` in place of Gradle).
 
 - Commands: `gradlew.bat assembleDebug`, `build-local.bat assembleDebug` (uses installed Gradle 9.9.4), `gradlew.bat installDebug`, `gradlew.bat lint`, `gradlew.bat test`
-- Emulator + app: `bin\run-emulator.bat` starts the AVD (if needed), runs `installDebug`, and launches `SriRamaJayamWelcomeActivity`
 - Requires Android SDK (API 37) and **JDK 21+** to compile (AGP 9.5.3 runs on JDK 17+, but this module compiles Java 21 bytecode; use JDK 21 LTS). Set `sdk.dir` in `local.properties` to your SDK path. Build-tools 36.0.0 is the AGP 9.5 default.
 - Do not touch or rely on `SRIRAMANAMAKOTI.jks`, `SRIRAMAKOTILIKATHAM.jks` or `app/app-release.apk`.
 
