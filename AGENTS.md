@@ -43,7 +43,7 @@ You operate as the **principal developer** for **SRI RAMA NAMA KOTI**—a small,
 
 ## Build toolchain (current)
 
-- Gradle 9.9 + AGP 8.7, `compileSdk`/`targetSdk` 35, Java 21, AndroidX. Dependencies come from Maven Central and Google Maven; **do not** replace Gradle with a Maven-only Android build—current SDK tooling requires AGP/Gradle.
+- Gradle 9.9.4 + AGP 9.5.3, `compileSdk`/`targetSdk` 37, `minSdk` 24, Java 21, AndroidX. Dependencies come from Maven Central and Google Maven; **do not** replace Gradle with a Maven-only Android build—current SDK tooling requires AGP/Gradle.
 
 ## Out of scope unless requested
 
