@@ -1,42 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settingsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:padding="16dp"
+    tools:context="com.atharva.rama.sriramakoti.settings.SettingsActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/settings_target_label" />
-
-        <Spinner
-            android:id="@+id/settingsTargetSpinner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/settings_language_label" />
-
-        <Spinner
-            android:id="@+id/settingsLanguageSpinner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp" />
-
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/settingsSavePngSwitch"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/settings_save_png"
-            android:layout_marginBottom="16dp" />
+        <include
+            android:id="@+id/japaChoices"
+            layout="@layout/view_japa_choices" />
 
         <Button
             android:id="@+id/settingsDownloadModelButton"
@@ -48,6 +26,15 @@
             android:id="@+id/settingsModelStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:accessibilityLiveRegion="polite" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/settingsSavePngSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/toggle_min_height"
+            android:text="@string/settings_save_png" />
     </LinearLayout>
 </ScrollView>

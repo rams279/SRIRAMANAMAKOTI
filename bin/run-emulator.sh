@@ -10,7 +10,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEFAULT_AVD="Medium_Phone_API_37.0"
 BOOT_TIMEOUT_SECONDS=180
 APP_ID="com.atharva.rama.sriramakoti"
-LAUNCHER="${APP_ID}/.SriRamaJayamWelcomeActivity"
+LAUNCHER="${APP_ID}/.welcome.WelcomeActivity"
 
 read_sdk_dir() {
   local file="$ROOT/local.properties"

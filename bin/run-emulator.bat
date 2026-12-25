@@ -10,7 +10,7 @@ set "ROOT=%~dp0.."
 set "DEFAULT_AVD=Medium_Phone_API_37.0"
 set "BOOT_TIMEOUT_SECONDS=180"
 set "APP_ID=com.atharva.rama.sriramakoti"
-set "LAUNCHER=%APP_ID%/.SriRamaJayamWelcomeActivity"
+set "LAUNCHER=%APP_ID%/.welcome.WelcomeActivity"
 
 set "SDK=%ANDROID_SDK_ROOT%"
 if not defined SDK set "SDK=%ANDROID_HOME%"

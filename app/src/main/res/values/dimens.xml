@@ -13,6 +13,5 @@
     <dimen name="padding_B">55dp</dimen>
     <dimen name="app_bar_height">180dp</dimen>
     <dimen name="text_margin">16dp</dimen>
-    <dimen name="image_w">200dp</dimen>
-    <dimen name="image_h">100dp</dimen>
+    <dimen name="toggle_min_height">48dp</dimen>
 </resources>

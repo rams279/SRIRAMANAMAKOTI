@@ -1,44 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:id="@+id/mainLayout"
     android:background="@drawable/sriramabkg"
-    tools:context="com.atharva.rama.sriramakoti.CaptureSriRama"
-    android:weightSum="1">
-
+    android:orientation="vertical"
+    tools:context="com.atharva.rama.sriramakoti.capture.CaptureActivity">
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="10dp"
-        android:text="New Text"
-        android:background="@color/colorPrimary"
         android:id="@+id/countView"
-        android:layout_weight="0.37"
-        android:layout_margin="5dp"
-
-        android:layout_gravity="center_horizontal" />
-
-    <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="190dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="5dp"
+        android:background="@color/colorPrimary"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:textColor="@color/colorWhiteB"
+        android:textSize="15sp"
+        tools:text="Sri Rama: 42 / 10000000" />
+
+    <TextView
+        android:id="@+id/statusView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="5dp"
+        android:accessibilityLiveRegion="polite"
+        android:background="@color/colorPrimaryDark"
+        android:minLines="2"
+        android:padding="8dp"
+        android:textColor="@color/colorWhiteB"
+        android:textSize="14sp"
+        tools:text="Slate 1: counted Sri Rama" />
+
+    <FrameLayout
         android:id="@+id/linearLayout1"
-        android:layout_gravity="center_horizontal"
-        android:layout_margin="5dp"
-        android:background="@color/colorWhiteB">
-    </LinearLayout>
-
-    <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="190dp"
-        android:id="@+id/linearLayout2"
-        android:layout_gravity="center_horizontal"
         android:layout_margin="5dp"
-        android:background="@color/colorWhiteB">
-    </LinearLayout>
+        android:background="@color/colorWhiteB" />
+
+    <FrameLayout
+        android:id="@+id/linearLayout2"
+        android:layout_width="match_parent"
+        android:layout_height="190dp"
+        android:layout_margin="5dp"
+        android:background="@color/colorWhiteB" />
 
 </LinearLayout>
